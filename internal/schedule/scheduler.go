@@ -691,7 +691,6 @@ func (s *Scheduler) resolveScheduleName(name string) string {
 	return Slug(name)
 }
 
-
 // CreateParams describes a new schedule file to author.
 type CreateParams struct {
 	Name          string
@@ -771,7 +770,7 @@ func (s *Scheduler) Create(ctx context.Context, p CreateParams) (Status, error) 
 		s.log.Warn("schedule create failed", "event", "schedule", "schedule", name, "stage", "create_dir", podiomlog.ErrorAttr(err))
 		return Status{}, fmt.Errorf("create schedules dir: %w", err)
 	}
-	path := s.pathFor(stem)
+	path := s.pathFor(name)
 	if _, err := os.Stat(path); err == nil {
 		s.log.Warn("schedule create failed", "event", "schedule", "schedule", name, "stage", "exists")
 		return Status{}, fmt.Errorf("schedule %q already exists", name)
