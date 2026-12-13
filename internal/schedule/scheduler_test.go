@@ -999,3 +999,33 @@ func TestStatusAndUpdateFindScheduleByListedName(t *testing.T) {
 		t.Fatalf("update My Schedule: %v", err)
 	}
 }
+
+// A schedule created as "Morning Digest" is filed as morning-digest.md;
+// Status/Update accept the titled name, and so must RunNow/Delete (#484).
+func TestRunNowAndDeleteAcceptTitledName(t *testing.T) {
+	ctx := context.Background()
+	s, _, paths, cleanup := newTestScheduler(t)
+	defer cleanup()
+
+	writeSchedule(t, paths.SchedulesDir, "morning-digest.md", ``
+---
+agent: jared
+cron: "0 7 * * *"
+run_permission: preapproved
+enabled: true
+---
+Summarise the calendar.
+`)
+
+	if _, err := s.Status(ctx, "Morning Digest"); err != nil {
+			t.Fatalf("Status(Morning Digest) should work, got: %v", err)
+				}
+					if _, err := s.RunNow(ctx, "Morning Digest"); err != nil {
+							t.Fatalf("RunNow(Morning Digest) should work, got: %v", err)
+								}
+									if err := s.Delete(ctx, "Morning Digest"); err != nil {
+											t.Fatalf("Delete(Morning Digest) should work, got: %v", err)
+												}
+												}
+												
+	
